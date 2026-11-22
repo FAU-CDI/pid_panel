@@ -54,6 +54,20 @@
 
 }
 
+.edit-container input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px;
+
+    font-size: 15px;
+
+    border-radius: 6px;
+    
+    border: 1px solid #ccc;
+}
+
 .error{
 
     color:red;

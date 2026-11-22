@@ -37,3 +37,29 @@
     word-break:break-word;
 
 }
+
+.manage-button{
+
+    margin-top:20px;
+
+    padding:8px 16px;
+
+    background:#8b929a;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:16px; 
+
+}
+
+.manage-button:hover{
+
+    background:#51585f;
+
+}

@@ -10,6 +10,16 @@ urlpatterns = [
         views.namespace_detail,
         name="namespace_detail",
     ),
+    path(
+        "resolver/namespaces/<str:namespace_id>/roles",
+        views.namespace_roles,
+        name="namespace_roles",
+    ),
+    path(
+        "users/autocomplete",
+        views.users_autocomplete,
+        name="users_autocomplete",
+    ),
     path("namespaces/<str:namespace_id>/resources", views.resources, name="resources"),
     path(
         "namespaces/<str:namespace_id>/resources/<str:pid>",

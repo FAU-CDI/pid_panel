@@ -212,7 +212,10 @@ def delete_namespace_role(username, namespace_id, target_username):
     )
 
     response.raise_for_status()
+    if response.status_code == 204 or not response.content:
+        return None
     return response.json()
+    
 
 
 def list_user_roles(username):
@@ -221,6 +224,15 @@ def list_user_roles(username):
         headers=auth_headers(username),
     )
 
+    response.raise_for_status()
+    return response.json()
+
+def autocomplete_users(username, query):
+    response = requests.get(
+        f"{settings.GO_BACKEND_URL}/api/v2/users/autocomplete",
+        params={"query": query},
+        headers=auth_headers(username),
+    )
     response.raise_for_status()
     return response.json()
 

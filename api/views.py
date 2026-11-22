@@ -1,5 +1,7 @@
 from django.http import JsonResponse
 from django.middleware.csrf import get_token
+from django.contrib.auth import get_user_model
+import requests
 
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
@@ -7,6 +9,10 @@ from rest_framework.response import Response
 from django.contrib.auth.models import User
 
 from accounts.utils import get_go_username
+from accounts.models import UserMapping
+
+User = get_user_model()
+
 
 from pidmanager.services.go_client import (
     list_namespaces,
@@ -25,6 +31,7 @@ from pidmanager.services.go_client import (
     create_api_key,
     list_api_keys,
     revoke_api_key,
+    autocomplete_users,
 )
 
 
@@ -322,54 +329,80 @@ def pid_detail(request, namespace_id, pid):
 @api_view(["GET", "PUT", "DELETE"])
 @permission_classes([IsAuthenticated])
 def namespace_roles(request, namespace_id):
-
     go_username = get_go_username(request.user)
 
     if request.method == "GET":
-        return Response(
-            list_namespace_roles(
-                go_username,
-                namespace_id,
-            )
-        )
+        result = list_namespace_roles(go_username, namespace_id)
+        return Response(result)
 
     elif request.method == "PUT":
-        target_user_id = request.data["user_id"]
-        role = request.data["role"]
+        target_username = request.data.get("target_username")
+        role = request.data.get("role")
 
-        try:
-            target_user = User.objects.get(id=target_user_id)
-        except User.DoesNotExist:
-            return Response({"error": "User not found"}, status=404)
-
-        target_go_username = get_go_username(target_user)
+        if not target_username or not role:
+            return Response(
+                {"error": "target_username and role are required"},
+                status=400,
+            )
 
         result = set_namespace_role(
             go_username,
             namespace_id,
-            target_go_username,
+            target_username,
             role,
         )
-
         return Response(result)
 
     elif request.method == "DELETE":
-        target_user_id = request.data["user_id"]
+        target_username = request.data.get("target_username")
 
-        try:
-            target_user = User.objects.get(id=target_user_id)
-        except User.DoesNotExist:
-            return Response({"error": "User not found"}, status=404)
-
-        target_go_username = get_go_username(target_user)
+        if not target_username:
+            return Response(
+                {"error": "target_username is required"},
+                status=400,
+            )
 
         result = delete_namespace_role(
             go_username,
             namespace_id,
-            target_go_username,
+            target_username,
+        )
+        return Response(result)
+
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def users_autocomplete(request):
+    query = request.query_params.get("q", "").strip()
+
+    if not query:
+        return Response({"items": []})
+
+    go_username = get_go_username(request.user)
+
+    try:
+        result = autocomplete_users(go_username, query)
+    except requests.RequestException:
+        return Response(
+            {"error": "Unable to search users."},
+            status=502,
         )
 
-        return Response(result)
+    if isinstance(result, list):
+        go_usernames = result
+    else:
+        go_usernames = result.get("items", [])
+
+    items = [
+        {
+            "go_username": username,
+            "username": username,
+        }
+        for username in go_usernames
+    ]
+
+    return Response({"items": items})
 
 
 @api_view(["GET", "POST"])
