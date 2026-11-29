@@ -2,9 +2,11 @@ import { useNavigate } from "react-router-dom";
 
 import "../styles/NamespaceCard.css";
 import InfoTooltip from "./InfoTooltip";
+import { useTranslation } from "react-i18next";
 
 export default function NamespaceCard({ namespace }) {
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     return (
         <div
@@ -20,8 +22,8 @@ export default function NamespaceCard({ namespace }) {
 
             <p>
                 <strong>
-                    Tags
-                    <InfoTooltip text="These are the tags for your namespace." />
+                    {t("namespaceTags")}
+                    <InfoTooltip text={t("tagsTooltip")} />
                 </strong>
                 <br />
                 {namespace.tags.join(", ")}
@@ -29,8 +31,8 @@ export default function NamespaceCard({ namespace }) {
 
             <p>
                 <strong>
-                    Role
-                    <InfoTooltip text="This is your role in the namespace." />
+                    {t("role")}
+                    <InfoTooltip text={t("roleTooltip")} />
                 </strong>
                 <br />
                 {namespace.role}
@@ -38,8 +40,8 @@ export default function NamespaceCard({ namespace }) {
 
             <div>
                 <strong>
-                    Mount info
-                    <InfoTooltip text="This is the mount information for your namespace." />
+                    {t("mountInfo")}
+                    <InfoTooltip text={t("mountInfoTooltip")} />
                 </strong>
 
                 {namespace.mounts?.length > 0 ? (
@@ -58,7 +60,7 @@ export default function NamespaceCard({ namespace }) {
                         ))}
                     </ul>
                 ) : (
-                    <p>No mounts available</p>
+                    <p>{t("noMountsAvailable")}</p>
                 )}
             </div>
 
@@ -70,7 +72,7 @@ export default function NamespaceCard({ namespace }) {
                     navigate(`/namespaces/${namespace.id}/manage`);
                 }}
             >
-                Manage
+                {t("manage")}
             </button>
         </div>
     );

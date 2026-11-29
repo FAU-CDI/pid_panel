@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import Navbar from "../components/Navbar";
 import NamespaceCard from "../components/NamespaceCard";
@@ -13,17 +14,14 @@ import "../styles/Dashboard.css";
 export default function Dashboard() {
 
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     const [user, setUser] = useState(null);
-
     const [namespaces, setNamespaces] = useState([]);
-
     const [loading, setLoading] = useState(true);
 
     const [offset, setOffset] = useState(0);
-
     const [nextOffset, setNextOffset] = useState(null);
-
     const [previousOffset, setPreviousOffset] = useState(null);
 
     async function loadData(currentOffset = 0) {
@@ -53,15 +51,12 @@ export default function Dashboard() {
             }
 
             const userData = await userResponse.json();
-
             const namespaceData = await namespaceResponse.json();
 
             setUser(userData);
-
             setNamespaces(namespaceData.results);
 
             setNextOffset(namespaceData.next_offset);
-
             setPreviousOffset(namespaceData.previous_offset);
 
             setOffset(namespaceData.offset);
@@ -69,23 +64,17 @@ export default function Dashboard() {
         }
 
         catch (err) {
-
             console.error(err);
-
         }
 
         finally {
-
             setLoading(false);
-
         }
 
     }
 
     useEffect(() => {
-
         loadData(offset);
-
     }, []);
 
     async function logout() {
@@ -102,9 +91,7 @@ export default function Dashboard() {
     }
 
     if (loading) {
-
-        return <h2 className="loading">Loading...</h2>;
-
+        return <h2 className="loading">{t("loading")}</h2>;
     }
 
     return (
@@ -118,15 +105,15 @@ export default function Dashboard() {
 
             <div className="dashboard">
 
-                <h1>Your Namespaces</h1>
+                <h1>{t("yourNamespaces")}</h1>
 
-                <p>Namespace info here (to be added)</p>
+                <p>{t("namespaceInfo")}</p>
 
                 <div className="namespace-grid">
 
                     {namespaces.length === 0 ? (
 
-                        <p>No namespaces available.</p>
+                        <p>{t("noNamespaces")}</p>
 
                     ) : (
 
@@ -154,15 +141,10 @@ export default function Dashboard() {
                 />
 
                 <button
-
                     className="create-button"
-
                     onClick={() => navigate("/namespaces/create")}
-
                 >
-
-                    + Create Namespace
-
+                    + {t("createNamespace")}
                 </button>
 
             </div>

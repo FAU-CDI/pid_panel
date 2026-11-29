@@ -8,6 +8,7 @@ import { getCookie } from "../utils/csrf";
 
 import InfoTooltip from "../components/InfoTooltip";
 import Footer from "../components/Footer";
+import { useTranslation } from "react-i18next";
 
 export default function CreateNamespace() {
 
@@ -28,6 +29,8 @@ export default function CreateNamespace() {
     const [loading, setLoading] = useState(false);
 
     const [samplePid, setSamplePid] = useState("");
+
+    const { t } = useTranslation();
 
     useEffect(() => {
 
@@ -259,7 +262,7 @@ export default function CreateNamespace() {
 
     if (!user) {
 
-        return <h2>Loading...</h2>;
+        return <h2>{t("loading")}</h2>;
 
     }
 
@@ -272,13 +275,13 @@ export default function CreateNamespace() {
 
             <div className="create-container">
 
-                <h1>Create Namespace</h1>
+                <h1>{t("createNamespace")}</h1>
 
                 <form onSubmit={createNamespace}>
 
                     <label>
-                        Namespace Tags
-                        <InfoTooltip text="Tags associated with this namespace." />
+                        {t("namespaceTags")}
+                        <InfoTooltip text={t("tagsTooltip")} />
                     </label>
 
                     <div className="tags-container">
@@ -299,7 +302,7 @@ export default function CreateNamespace() {
                                         )
                                     }
                                     required={index === 0}
-                                    placeholder="Enter tag"
+                                    placeholder={t("enterTag")}
                                 />
 
                                 {index === tags.length - 1 ? (
@@ -336,13 +339,13 @@ export default function CreateNamespace() {
                     <div className="format-section">
 
                         <h2>
-                            Format
-                            <InfoTooltip text="Define the format of generated PIDs." />
+                            {t("format")}
+                            <InfoTooltip text={t("formatTooltip")} />
                         </h2>
                                         
                                         
                         <label htmlFor="preset">
-                            Use preset
+                            {t("usePreset")}
                         </label>
                                         
                         <select
@@ -352,7 +355,7 @@ export default function CreateNamespace() {
                         >
                         
                             <option value="">
-                                Select a preset
+                                {t("selectPreset")}
                             </option>
                                         
                             <option value="fau-default">
@@ -367,8 +370,8 @@ export default function CreateNamespace() {
                                         
                                         
                         <label htmlFor="pattern">
-                            PID Pattern
-                            <InfoTooltip text="Defines the format of generated PIDs (e.g. ***-***)." />
+                            {t("pidPattern")}
+                            <InfoTooltip text={t("pidPatternTooltip")} />
                         </label>
                                         
                         <input
@@ -383,8 +386,8 @@ export default function CreateNamespace() {
                     
                         
                         <label htmlFor="characters">
-                            Characters
-                            <InfoTooltip text="Choose which types of characters can appear in generated PIDs." />
+                            {t("characters")}
+                            <InfoTooltip text={t("charactersTooltip")} />
                         </label>
                         
                         <select
@@ -417,7 +420,7 @@ export default function CreateNamespace() {
                         <div className="sample-pid">
                         
                             <span className="sample-label">
-                                Example
+                                {t("example")}
                             </span>
                         
                             <span className="sample-value">
@@ -432,8 +435,8 @@ export default function CreateNamespace() {
                     <button disabled={loading}>
 
                         {loading
-                            ? "Creating..."
-                            : "Create Namespace"
+                            ? t("creating")
+                            : t("createNamespace")
                         }
 
                     </button>

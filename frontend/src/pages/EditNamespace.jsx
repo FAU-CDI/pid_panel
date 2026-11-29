@@ -8,6 +8,7 @@ import "../styles/EditNamespace.css";
 
 import InfoTooltip from "../components/InfoTooltip";
 import { getCookie } from "../utils/csrf";
+import { useTranslation } from "react-i18next";
 
 export default function EditNamespace() {
 
@@ -17,6 +18,7 @@ export default function EditNamespace() {
     const [tags, setTags] = useState([""]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const { t } = useTranslation();
 
     useEffect(() => {
         loadNamespace();
@@ -156,13 +158,13 @@ export default function EditNamespace() {
 
             <div className="edit-namespace-container">
 
-                <h1>Edit Namespace Tags</h1>
+                <h1>{t("editNamespaceTags")}</h1>
 
                 <form onSubmit={save}>
 
                     <label>
-                        Tags
-                        <InfoTooltip text="Tags associated with this namespace." />
+                        {t("namespaceTags")}
+                        <InfoTooltip text={t("tagsTooltip")} />
                     </label>
 
                     <div className="tags-container">
@@ -183,7 +185,7 @@ export default function EditNamespace() {
                                         )
                                     }
                                     required={index === 0}
-                                    placeholder="Enter tag"
+                                    placeholder={t("enterTag")}
                                 />
 
                                 {index === tags.length - 1 ? (
@@ -213,14 +215,14 @@ export default function EditNamespace() {
                     </div>
 
                     <button type="submit">
-                        Save Changes
+                        {t("save")}
                     </button>
 
                     <button
                         type="button"
                         onClick={() => navigate(`/namespaces/${id}`)}
                     >
-                        Cancel
+                        {t("cancel")}
                     </button>
 
                 </form>

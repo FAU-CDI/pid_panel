@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { useTranslation } from "react-i18next";
 
 export default function Profile() {
     const navigate = useNavigate();
@@ -18,6 +19,7 @@ export default function Profile() {
     const [expiresAt, setExpiresAt] = useState("");
 
     const [newKey, setNewKey] = useState(null);
+    const { t } = useTranslation();
 
 
     useEffect(() => {
@@ -189,11 +191,11 @@ export default function Profile() {
     }
 
     if (loading) {
-        return <h2>Loading...</h2>;
+        return <h2>{t("loading")}</h2>;
     }
 
     if (!user) {
-        return <h2>Unable to load profile.</h2>;
+        return <h2>{t("unableToLoadProfile")}</h2>;
     }
 
     return (
@@ -201,7 +203,7 @@ export default function Profile() {
             <Navbar user={user} />
 
             <div className="profile-page">
-                <h1>Profile</h1>
+                <h1>{t("profile")}</h1>
 
                 <div className="profile-card">
                     <div className="profile-icon-large">
@@ -230,19 +232,19 @@ export default function Profile() {
                     </div>
 
                     <p>
-                        <strong>Username:</strong>{" "}
+                        <strong>{t("username")}:</strong>{" "}
                         {user.display_username}
                     </p>
 
                     <p>
-                        <strong>Superuser:</strong>{" "}
+                        <strong>{t("superuser")}:</strong>{" "}
                         {user.is_superuser ? "Yes" : "No"}
                     </p>
                 </div>
 
                 <div className="profile-card api-keys-section">
                     <div className="api-keys-header">
-                        <h2>API Keys</h2>
+                        <h2>{t("apiKeys")}</h2>
 
                         <button
                             onClick={() =>
@@ -250,8 +252,8 @@ export default function Profile() {
                             }
                         >
                             {showCreateForm
-                                ? "Cancel"
-                                : "Create API Key"}
+                                ? t("cancel")
+                                : t("createApiKey")}
                         </button>
                     </div>
 
@@ -259,14 +261,14 @@ export default function Profile() {
                         <form onSubmit={createApiKey}>
                             <div>
                                 <label>
-                                    Comment
+                                    {t("comment")}
                                     <input
                                         type="text"
                                         value={comment}
                                         onChange={(event) =>
                                             setComment(event.target.value)
                                         }
-                                        placeholder="CI deploy key"
+                                        placeholder={t("ciDeploymentKey")}
                                         required
                                     />
                                 </label>
@@ -274,7 +276,7 @@ export default function Profile() {
 
                             <div>
                                 <label>
-                                    Expires at
+                                    {t("expiresAt")}
                                     <input
                                         type="datetime-local"
                                         value={expiresAt}
@@ -287,18 +289,17 @@ export default function Profile() {
                             </div>
 
                             <button type="submit">
-                                Create Key
+                                {t("createApiKey")}
                             </button>
                         </form>
                     )}
 
                     {newKey && (
                         <div className="new-api-key">
-                            <h3>API Key Created</h3>
+                            <h3>{t("apiKeyCreated")}</h3>
 
                             <p>
-                                Copy this key now. It will not be
-                                shown again.
+                                {t("copyApiKeyWarning")}
                             </p>
 
                             <code>{newKey.key}</code>
@@ -310,13 +311,13 @@ export default function Profile() {
                                     );
                                 }}
                             >
-                                Copy Key
+                                {t("copyApiKey")}
                             </button>
 
                             <button
                                 onClick={() => setNewKey(null)}
                             >
-                                I have copied the key
+                                {t("iHaveCopiedTheKey")}
                             </button>
                         </div>
                     )}
@@ -324,7 +325,7 @@ export default function Profile() {
                     {keysLoading ? (
                         <p>Loading API keys...</p>
                     ) : apiKeys.length === 0 ? (
-                        <p>No API keys.</p>
+                        <p>{t("noApiKeys")}</p>
                     ) : (
                         <div className="api-key-list">
                             {apiKeys.map((key) => (
@@ -338,7 +339,7 @@ export default function Profile() {
                                         </strong>
 
                                         <p>
-                                            Created:{" "}
+                                            {t("dateCreated")}:{" "}
                                             {key.createdAt
                                                 ? new Date(
                                                       key.createdAt
@@ -347,7 +348,7 @@ export default function Profile() {
                                         </p>
 
                                         <p>
-                                            Expires:{" "}
+                                            {t("expiresAt")}:{" "}
                                             {key.expiresAt
                                                 ? new Date(
                                                       key.expiresAt
@@ -365,7 +366,7 @@ export default function Profile() {
                                             revokeApiKey(key.id)
                                         }
                                     >
-                                        Revoke
+                                        {t("revokeApiKey")}
                                     </button>
                                 </div>
                             ))}
@@ -374,7 +375,7 @@ export default function Profile() {
                 </div>
 
                 <button onClick={() => navigate("/dashboard")}>
-                    Back to Dashboard
+                    {t("backToDashboard")}
                 </button>
             </div>
 

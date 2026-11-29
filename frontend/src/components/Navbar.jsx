@@ -2,9 +2,14 @@ import { useNavigate } from "react-router-dom";
 
 import "./Navbar.css";
 
+import LanguageSelector from "../components/LanguageSelector";
+
+import { useTranslation } from "react-i18next";
+
 export default function Navbar({ user }) {
 
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     const onLogout = () => {
         window.location.href = "/auth/logout/";
@@ -63,8 +68,10 @@ export default function Navbar({ user }) {
                 )}
 
                 <button className="logout" onClick={onLogout}>
-                    Logout
+                    {t("logout")}
                 </button>
+
+                <LanguageSelector />
 
             </div>
 

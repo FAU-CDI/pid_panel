@@ -1,4 +1,6 @@
 import "../styles/Pagination.css";
+import { useTranslation } from "react-i18next";
+
 
 export default function Pagination({
 
@@ -9,6 +11,7 @@ export default function Pagination({
     onPageChange,
 
 }) {
+    const { t } = useTranslation();
 
     return (
 
@@ -24,7 +27,7 @@ export default function Pagination({
 
             >
 
-                Previous
+                {t("previous")}
 
             </button>
 
@@ -38,7 +41,7 @@ export default function Pagination({
 
             >
 
-                Next
+                {t("next")}
 
             </button>
 

@@ -7,6 +7,7 @@ import InfoTooltip from "../components/InfoTooltip";
 
 import "../styles/EditPID.css";
 import { getCookie } from "../utils/csrf";
+import { useTranslation } from "react-i18next";
 
 export default function EditPID() {
 
@@ -27,6 +28,8 @@ export default function EditPID() {
     const [error, setError] = useState("");
 
     const [user, setUser] = useState(null);
+
+    const { t } = useTranslation();
 
 
     useEffect(() => {
@@ -223,14 +226,14 @@ export default function EditPID() {
 
     if (loading) {
 
-        return <h2>Loading...</h2>;
+        return <h2>{t("loading")}</h2>;
 
     }
 
 
     if (!resource) {
 
-        return <h2>PID not found.</h2>;
+        return <h2>{t("pidNotFound")}</h2>;
 
     }
 
@@ -243,7 +246,7 @@ export default function EditPID() {
 
             <div className="edit-container">
 
-                <h1>Edit PID</h1>
+                <h1>{t("editPID")}</h1>
 
                 <p>
                     <strong>Namespace:</strong>{" "}
@@ -258,8 +261,8 @@ export default function EditPID() {
                 <form onSubmit={save}>
 
                     <label>
-                        Tags
-                        <InfoTooltip text="Tags associated with this PID." />
+                        {t("pidTags")}
+                        <InfoTooltip text={t("pidTagsTooltip")} />
                     </label>
 
                     <div className="tags-container">
@@ -314,7 +317,7 @@ export default function EditPID() {
 
                     <label>
                         URL
-                        <InfoTooltip text="This is the URL that the PID will resolve to." />
+                        <InfoTooltip text={t("pidUrlTooltip")} />
                     </label>
 
                     <input
@@ -324,8 +327,8 @@ export default function EditPID() {
 
 
                     <label>
-                        Metadata
-                        <InfoTooltip text="Additional information about the PID." />
+                        {t("metadata")}
+                        <InfoTooltip text={t("metadataTooltip")} />
                     </label>
 
                     <textarea
@@ -336,7 +339,7 @@ export default function EditPID() {
 
 
                     <button type="submit">
-                        Save Changes
+                        {t("save")}
                     </button>
 
                 </form>

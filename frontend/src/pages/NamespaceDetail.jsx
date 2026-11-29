@@ -8,6 +8,7 @@ import "../styles/NamespaceDetail.css";
 
 import InfoTooltip from "../components/InfoTooltip";
 import Footer from "../components/Footer";
+import { useTranslation } from "react-i18next";
 
 export default function NamespaceDetail() {
 
@@ -23,6 +24,7 @@ export default function NamespaceDetail() {
     const [previousOffset, setPreviousOffset] = useState(null);
 
     const [loading, setLoading] = useState(true);
+    const { t } = useTranslation();
 
     useEffect(() => {
         loadNamespace(0);
@@ -112,7 +114,7 @@ export default function NamespaceDetail() {
                     </p>
 
                     <p>
-                        Tags: {namespace.tags?.join(", ") || ""}
+                        {t("namespaceTags")}: {namespace.tags?.join(", ") || ""}
                     </p>
 
                     {canEdit() &&
@@ -122,18 +124,18 @@ export default function NamespaceDetail() {
                                 navigate(`/namespaces/${id}/edit`)
                             }
                         >
-                            Edit Tags
+                            {t("editNamespaceTags")}
                         </button>
                     }
 
                     <p>
-                        Your role: {namespace.role}
+                        {t("yourRole")}: {namespace.role}
                     </p>
 
                     <div className="mount-info">
 
                         <p>
-                            <b>Mount info:</b>
+                            <b>{t("mountInfo")}</b>
                         </p>
 
                         {namespace.mounts?.length > 0 ? (
@@ -151,7 +153,7 @@ export default function NamespaceDetail() {
                                 ))}
                             </ul>
                         ) : (
-                            <p>No mounts available</p>
+                            <p>{t("noMountsAvailable")}</p>
                         )}
 
                     </div>
@@ -165,17 +167,17 @@ export default function NamespaceDetail() {
 
                             <th>
                                 PID
-                                <InfoTooltip text="This is PID id" />
+                                <InfoTooltip text={t("pidTooltip")} />
                             </th>
 
                             <th>
-                                Tags
-                                <InfoTooltip text="Tags associated with this PID." />
+                                {t("pidTags")}
+                                <InfoTooltip text={t("pidTagsTooltip")} />
                             </th>
 
                             <th>
                                 URL
-                                <InfoTooltip text="This is the URL that the PID will resolve to." />
+                                <InfoTooltip text={t("pidUrlTooltip")} />
                             </th>
 
                         </tr>
@@ -237,7 +239,7 @@ export default function NamespaceDetail() {
                             )
                         }
                     >
-                        Create PID
+                        {t("createPID")}
                     </button>
                 }
 

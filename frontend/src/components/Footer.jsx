@@ -1,10 +1,12 @@
 import "../styles/Footer.css";
+import { useTranslation } from "react-i18next";
 
 export default function Footer() {  
   const documentationUrl = import.meta.env.VITE_DOCUMENTATION_URL;
   const imprintUrl = import.meta.env.VITE_IMPRINT_URL;
   const privacyPolicyUrl = import.meta.env.VITE_PRIVACY_POLICY_URL;
   const accessibilityUrl = import.meta.env.VITE_ACCESSIBILITY_URL;
+  const { t } = useTranslation();
   return (
     <footer className="footer">
       <div className="footer-links">
@@ -14,7 +16,7 @@ export default function Footer() {
           rel="noopener noreferrer"
           className="footer-link"
         >
-          Documentation
+          {t("documentation")}
         </a>
 
         <a
@@ -23,7 +25,7 @@ export default function Footer() {
           rel="noopener noreferrer"
           className="footer-link"
         >
-          Imprint
+          {t("imprint")}
         </a>
 
         <a
@@ -32,7 +34,7 @@ export default function Footer() {
           rel="noopener noreferrer"
           className="footer-link"
         >
-          Privacy Policy
+          {t("privacyPolicy")}
         </a>
 
         <a
@@ -41,7 +43,7 @@ export default function Footer() {
           rel="noopener noreferrer"
           className="footer-link"
         >
-          Accessibility
+          {t("accessibility")}
         </a>
       </div>
     </footer>

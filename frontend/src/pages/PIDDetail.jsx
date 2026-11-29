@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { useTranslation } from "react-i18next";
 
 import "../styles/PIDDetail.css";
 
@@ -17,7 +18,7 @@ export default function PIDDetail() {
     const [namespace, setNamespace] = useState(null);
 
     const [loading, setLoading] = useState(true);
-
+    const { t } = useTranslation();
     useEffect(() => {
         loadPID();
     }, [id, pid]);
@@ -86,7 +87,7 @@ export default function PIDDetail() {
     }
 
     if (loading || !resource || !namespace) {
-        return <h2>Loading...</h2>;
+        return <h2>{t("loading")}</h2>;
     }
 
     return (
@@ -102,7 +103,7 @@ export default function PIDDetail() {
                             navigate(`/namespaces/${id}`)
                         }
                     >
-                        ← Back to Namespace
+                        {t("backToNamespace")}
                     </button>
 
                     {canEdit() && (
@@ -115,7 +116,7 @@ export default function PIDDetail() {
                                     )
                                 }
                             >
-                                Edit
+                                {t("edit")}
                             </button>
 
                             <button
@@ -125,7 +126,7 @@ export default function PIDDetail() {
                                     )
                                 }
                             >
-                                Delete
+                                {t("delete")}
                             </button>
 
                         </div>
@@ -174,7 +175,7 @@ export default function PIDDetail() {
 
                     <div className="pid-field">
 
-                        <strong>Metadata</strong>
+                        <strong>{t("metadata")}</strong>
 
                         <p>
                             {resource.metadata || "No metadata"}
@@ -184,7 +185,7 @@ export default function PIDDetail() {
 
                     <div className="pid-field">
 
-                        <strong>Tags</strong>
+                        <strong>{t("pidTags")}</strong>
 
                         <p>
                             {resource.tags?.length > 0
@@ -196,7 +197,7 @@ export default function PIDDetail() {
 
                     <div className="pid-field">
 
-                        <strong>Date Created</strong>
+                        <strong>{t("dateCreated")}</strong>
 
                         <p>
                             {resource.dateCreated || "—"}
@@ -206,7 +207,7 @@ export default function PIDDetail() {
 
                     <div className="pid-field">
 
-                        <strong>Last Updated</strong>
+                        <strong>{t("lastUpdated")}</strong>
 
                         <p>
                             {resource.dateUpdated || "—"}
