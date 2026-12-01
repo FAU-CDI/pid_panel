@@ -23,6 +23,8 @@ export default function Dashboard() {
     const [offset, setOffset] = useState(0);
     const [nextOffset, setNextOffset] = useState(null);
     const [previousOffset, setPreviousOffset] = useState(null);
+    const [total, setTotal] = useState(0);
+    const [limit, setLimit] = useState(3);
 
     async function loadData(currentOffset = 0) {
 
@@ -58,6 +60,8 @@ export default function Dashboard() {
 
             setNextOffset(namespaceData.next_offset);
             setPreviousOffset(namespaceData.previous_offset);
+            setTotal(namespaceData.total);
+            setLimit(namespaceData.limit);
 
             setOffset(namespaceData.offset);
 
@@ -76,6 +80,9 @@ export default function Dashboard() {
     useEffect(() => {
         loadData(offset);
     }, []);
+
+    const currentPage = Math.floor(offset / limit) + 1;
+    const totalPages = Math.ceil(total / limit);
 
     async function logout() {
 
@@ -130,14 +137,16 @@ export default function Dashboard() {
 
                 </div>
 
+                {total > 0 && (
+                    <p className="page-number">
+                        {t("page")} {currentPage} {t("of")} {totalPages}
+                    </p>
+                )}
+                
                 <Pagination
-
                     previousOffset={previousOffset}
-
                     nextOffset={nextOffset}
-
                     onPageChange={loadData}
-
                 />
 
                 <button

@@ -109,6 +109,7 @@ def list_pids(username, namespace_id, limit=3, offset=0):
         params={
             "limit": limit,
             "offset": offset,
+            "deleted": "false",
         },
         headers=auth_headers(username),
     )

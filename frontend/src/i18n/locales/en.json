@@ -64,9 +64,13 @@
   "expiresAt": "Expires at",
   "ciDeploymentKey": "CI Deployment Key",
   "apiKeyCreated": "API Key Created",
-  "copyApiKeyWarning": "Copy this key now. It will not be shown again.",
+  "copyApiKeyWarning": "Copy this key now and store it securely. It will not be shown again.",
   "copyApiKey": "Copy API Key",
   "iHaveCopiedTheKey": "I have copied the key",
   "previous": "Previous",
-  "next": "Next"
+  "next": "Next",
+  "page": "Page",
+  "of": "of",
+  "deleteConfirmation": "Are you sure you want to delete",
+  "userSearch": "Search Users"
 }

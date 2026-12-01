@@ -7,6 +7,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from django.contrib.auth.models import User
+from sqlparse.utils import offset
 
 from accounts.utils import get_go_username
 from accounts.models import UserMapping

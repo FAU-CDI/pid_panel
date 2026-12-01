@@ -22,6 +22,9 @@ export default function NamespaceDetail() {
 
     const [nextOffset, setNextOffset] = useState(null);
     const [previousOffset, setPreviousOffset] = useState(null);
+    const [offset, setOffset] = useState(0);
+    const [total, setTotal] = useState(0);
+    const [limit, setLimit] = useState(3);
 
     const [loading, setLoading] = useState(true);
     const { t } = useTranslation();
@@ -29,6 +32,9 @@ export default function NamespaceDetail() {
     useEffect(() => {
         loadNamespace(0);
     }, []);
+
+    const currentPage = Math.floor(offset / limit) + 1;
+    const totalPages = Math.ceil(total / limit);
 
     async function loadNamespace(offset) {
 
@@ -67,6 +73,9 @@ export default function NamespaceDetail() {
             setPids(data.results);
             setNextOffset(data.next_offset);
             setPreviousOffset(data.previous_offset);
+            setOffset(data.offset);
+            setTotal(data.total);
+            setLimit(data.limit);
 
         }
         finally {
@@ -223,6 +232,12 @@ export default function NamespaceDetail() {
                     </tbody>
 
                 </table>
+
+                {total > 0 && (
+                    <p className="page-number">
+                        {t("page")} {currentPage} {t("of")} {totalPages}
+                    </p>
+                )}
 
                 <Pagination
                     previousOffset={previousOffset}

@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 
 import "../styles/DeletePID.css";
 import { getCookie } from "../utils/csrf";
+import { useTranslation } from "react-i18next";
 
 export default function DeletePID() {
 
@@ -18,7 +19,7 @@ export default function DeletePID() {
     const [error, setError] = useState("");
 
     const [user, setUser] = useState(null);
-
+    const { t } = useTranslation();
 
     useEffect(() => {
     
@@ -126,7 +127,7 @@ export default function DeletePID() {
 
     if (!resource) {
 
-        return <h2>Loading...</h2>;
+        return <h2>{t("loading")}</h2>;
 
     }
 
@@ -138,10 +139,10 @@ export default function DeletePID() {
 
             <div className="delete-container">
 
-                <h1>Delete PID</h1>
+                <h1>{t("deletePID")}</h1>
 
                 <p>
-                    Are you sure you want to delete
+                    {t("deleteConfirmation")}
                     <strong> {resource.pid}</strong>?
                 </p>
 
@@ -153,7 +154,7 @@ export default function DeletePID() {
                 </p>
 
                 <p>
-                    <strong>Tags:</strong>{" "}
+                    <strong>{t("pidTags")}:</strong>{" "}
                     {resource.tags?.join(", ") || ""}
                 </p>
 
@@ -163,7 +164,7 @@ export default function DeletePID() {
                         className="delete"
                         onClick={deletePID}
                     >
-                        Delete
+                        {t("delete")}
                     </button>
 
                     <button
@@ -172,7 +173,7 @@ export default function DeletePID() {
                             navigate(`/namespaces/${id}`)
                         }
                     >
-                        Cancel
+                        {t("cancel")}
                     </button>
 
                 </div>

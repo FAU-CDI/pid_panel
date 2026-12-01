@@ -9,10 +9,12 @@ import InfoTooltip from "../components/InfoTooltip";
 import Footer from "../components/Footer";
 
 import { getCookie } from "../utils/csrf";
+import { useTranslation } from "react-i18next";
 
 export default function CreatePID() {
 
     const { id } = useParams();
+    const { t } = useTranslation();
 
     const navigate = useNavigate();
 
@@ -165,8 +167,8 @@ export default function CreatePID() {
                 <form onSubmit={createPID}>
 
                     <label>
-                        Tags
-                        <InfoTooltip text="Tags associated with this PID." />
+                        {t("pidTags")}
+                        <InfoTooltip text={t("pidTagsTooltip")} />
                     </label>
 
                     <div className="tags-container">
@@ -220,7 +222,7 @@ export default function CreatePID() {
 
                     <label>
                         URL
-                        <InfoTooltip text="This is the URL that the PID will resolve to." />
+                        <InfoTooltip text={t("pidUrlTooltip")} />
                     </label>
 
                     <input
@@ -229,8 +231,8 @@ export default function CreatePID() {
                     />
 
                     <label>
-                        Metadata
-                        <InfoTooltip text="Additional information about the PID." />
+                        {t("metadata")}
+                        <InfoTooltip text={t("metadataTooltip")} />
                     </label>
 
                     <textarea
@@ -240,7 +242,7 @@ export default function CreatePID() {
                     />
 
                     <button type="submit">
-                        Create PID
+                        {t("createPID")}
                     </button>
 
                 </form>
